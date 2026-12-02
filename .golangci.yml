@@ -1,0 +1,15 @@
+version: "2"
+
+linters:
+  default: standard
+  settings:
+    staticcheck:
+      checks: ["all", "-QF1008"]
+  exclusions:
+    rules:
+      # Test fixtures deliberately carry unused fields, odd names like `Id` to exercise
+      # name matching, and ignore Copy's result where the assertion is on the value.
+      - path: _test\.go
+        linters: [errcheck, unused]
+      - path: _test\.go
+        text: ST1003

@@ -1,3 +1,5 @@
 .idea/
 ttt/
 cmd/
+# .bench/
+coverage.out

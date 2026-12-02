@@ -9,21 +9,69 @@ on:
       - 'gh-pages'
 
 jobs:
-  ci:
+  test:
     strategy:
       matrix:
-        go: ['1.17', '1.18', '1.19', '1.20', '1.21', '1.22']
-        platform: [ubuntu-latest, macos-latest] # can not run in windows OS
+        # the minimum in go.mod, plus the latest release
+        go: ['1.26', 'stable']
+        platform: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.platform }}
-
     steps:
-    - name: Set up Go 1.x
-      uses: actions/setup-go@v5
-      with:
-        go-version: ${{ matrix.go }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+      - run: go vet ./...
+      - run: go test -race -coverprofile=coverage.out ./...
+      - name: Coverage gate
+        if: matrix.platform == 'ubuntu-latest' && matrix.go == 'stable'
+        run: |
+          total=$(go tool cover -func=coverage.out | awk '/^total:/ {sub("%", "", $3); print $3}')
+          echo "total coverage: ${total}%"
+          awk -v t="$total" 'BEGIN { exit (t < 90) }'
 
-    - name: Check out code into the Go module directory
-      uses: actions/checkout@v4
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.15
 
-    - name: Tests
-      run: go test
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go test -run '^$' -fuzz '^FuzzCopy$' -fuzztime 60s .
+
+  bench:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Benchmark base and head
+        run: |
+          bench() { go test -run '^$' -bench . -benchmem -count 6 . | tee "$1"; }
+          git checkout -q ${{ github.event.pull_request.base.sha }}
+          bench /tmp/old.txt
+          git checkout -q ${{ github.event.pull_request.head.sha }}
+          bench /tmp/new.txt
+      - name: Compare
+        run: |
+          {
+            echo '### Benchmarks (base → head)'
+            echo '```'
+            go run golang.org/x/perf/cmd/benchstat@latest /tmp/old.txt /tmp/new.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

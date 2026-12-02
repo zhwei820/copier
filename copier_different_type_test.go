@@ -30,7 +30,7 @@ type TypeStruct2 struct {
 }
 
 type TypeStruct3 struct {
-	Field1 interface{}
+	Field1 any
 	Field2 string
 	Field3 TypeStruct4
 	Field4 *TypeStruct4

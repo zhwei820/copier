@@ -1,0 +1,66 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/jinzhu/copier
+cpu: Apple M1 Pro
+BenchmarkCopyStruct-10                 	 1020044	      1139 ns/op	     328 B/op	      14 allocs/op
+BenchmarkCopyStruct-10                 	 1000000	      1192 ns/op	     328 B/op	      14 allocs/op
+BenchmarkCopyStruct-10                 	 1039770	      1197 ns/op	     328 B/op	      14 allocs/op
+BenchmarkCopyStruct-10                 	 1000000	      1188 ns/op	     328 B/op	      14 allocs/op
+BenchmarkCopyStruct-10                 	 1039920	      1124 ns/op	     328 B/op	      14 allocs/op
+BenchmarkCopyStruct-10                 	 1000000	      1182 ns/op	     328 B/op	      14 allocs/op
+BenchmarkNamaCopy-10                   	18575875	        66.14 ns/op	      72 B/op	       5 allocs/op
+BenchmarkNamaCopy-10                   	18412803	        67.22 ns/op	      72 B/op	       5 allocs/op
+BenchmarkNamaCopy-10                   	18886236	        69.00 ns/op	      72 B/op	       5 allocs/op
+BenchmarkNamaCopy-10                   	18283449	        75.49 ns/op	      72 B/op	       5 allocs/op
+BenchmarkNamaCopy-10                   	15427245	        73.58 ns/op	      72 B/op	       5 allocs/op
+BenchmarkNamaCopy-10                   	19105884	        65.25 ns/op	      72 B/op	       5 allocs/op
+BenchmarkJsonMarshalCopy-10            	  823660	      1436 ns/op	     617 B/op	      10 allocs/op
+BenchmarkJsonMarshalCopy-10            	  828745	      1612 ns/op	     617 B/op	      10 allocs/op
+BenchmarkJsonMarshalCopy-10            	  809151	      1455 ns/op	     617 B/op	      10 allocs/op
+BenchmarkJsonMarshalCopy-10            	  846340	      1469 ns/op	     617 B/op	      10 allocs/op
+BenchmarkJsonMarshalCopy-10            	  852416	      1510 ns/op	     617 B/op	      10 allocs/op
+BenchmarkJsonMarshalCopy-10            	  839480	      1445 ns/op	     617 B/op	      10 allocs/op
+BenchmarkCopyNested-10                 	 2104946	       619.8 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNested-10                 	 2096581	       592.9 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNested-10                 	 2110306	       571.9 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNested-10                 	 2041102	       567.9 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNested-10                 	 2135790	       568.6 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNested-10                 	 2031471	       579.3 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNestedDeep-10             	  603108	      2036 ns/op	     848 B/op	      15 allocs/op
+BenchmarkCopyNestedDeep-10             	  602224	      1976 ns/op	     848 B/op	      15 allocs/op
+BenchmarkCopyNestedDeep-10             	  543357	      1970 ns/op	     848 B/op	      15 allocs/op
+BenchmarkCopyNestedDeep-10             	  613525	      2073 ns/op	     848 B/op	      15 allocs/op
+BenchmarkCopyNestedDeep-10             	  644947	      1921 ns/op	     848 B/op	      15 allocs/op
+BenchmarkCopyNestedDeep-10             	  638125	      1977 ns/op	     848 B/op	      15 allocs/op
+BenchmarkCopyNestedCaseSensitive-10    	 1940414	       564.1 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNestedCaseSensitive-10    	 1000000	      1553 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNestedCaseSensitive-10    	 1879569	       571.2 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNestedCaseSensitive-10    	 2112112	       654.5 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNestedCaseSensitive-10    	 1825332	       768.8 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyNestedCaseSensitive-10    	 2135316	       585.0 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopySlice1000-10              	    2007	    632333 ns/op	  411268 B/op	    5803 allocs/op
+BenchmarkCopySlice1000-10              	    1932	    597447 ns/op	  411267 B/op	    5803 allocs/op
+BenchmarkCopySlice1000-10              	    1987	    620240 ns/op	  411268 B/op	    5803 allocs/op
+BenchmarkCopySlice1000-10              	    1934	    665219 ns/op	  411268 B/op	    5803 allocs/op
+BenchmarkCopySlice1000-10              	    2052	    605933 ns/op	  411267 B/op	    5803 allocs/op
+BenchmarkCopySlice1000-10              	    1978	    621198 ns/op	  411267 B/op	    5803 allocs/op
+BenchmarkCopyMap-10                    	   67413	     17420 ns/op	   21376 B/op	     313 allocs/op
+BenchmarkCopyMap-10                    	   68684	     18893 ns/op	   21376 B/op	     313 allocs/op
+BenchmarkCopyMap-10                    	   58797	     18562 ns/op	   21376 B/op	     313 allocs/op
+BenchmarkCopyMap-10                    	   68937	     17683 ns/op	   21376 B/op	     313 allocs/op
+BenchmarkCopyMap-10                    	   69504	     18359 ns/op	   21376 B/op	     313 allocs/op
+BenchmarkCopyMap-10                    	   69991	     18017 ns/op	   21376 B/op	     313 allocs/op
+BenchmarkCopyWithConverter-10          	 1797608	       650.5 ns/op	     760 B/op	       6 allocs/op
+BenchmarkCopyWithConverter-10          	 1795908	       662.9 ns/op	     760 B/op	       6 allocs/op
+BenchmarkCopyWithConverter-10          	 1731003	       821.6 ns/op	     760 B/op	       6 allocs/op
+BenchmarkCopyWithConverter-10          	 1772082	       678.8 ns/op	     760 B/op	       6 allocs/op
+BenchmarkCopyWithConverter-10          	 1743310	       874.9 ns/op	     760 B/op	       6 allocs/op
+BenchmarkCopyWithConverter-10          	 1554153	       682.9 ns/op	     760 B/op	       6 allocs/op
+BenchmarkCopyParallel-10               	 8823613	       181.3 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyParallel-10               	 7146703	       148.5 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyParallel-10               	 8716548	       143.7 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyParallel-10               	 8091462	       170.2 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyParallel-10               	 6184188	       172.0 ns/op	     224 B/op	       2 allocs/op
+BenchmarkCopyParallel-10               	 7837299	       146.1 ns/op	     224 B/op	       2 allocs/op
+PASS
+ok  	github.com/jinzhu/copier	91.901s

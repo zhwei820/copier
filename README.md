@@ -1,5 +1,7 @@
 # Copier
 
+English | [简体中文](README.zh-CN.md)
+
 I am a copier, I copy everything from one to another
 
 [![test status](https://github.com/jinzhu/copier/workflows/tests/badge.svg?branch=master "test status")](https://github.com/jinzhu/copier/actions)
@@ -20,7 +22,7 @@ I am a copier, I copy everything from one to another
 
 ### Installation
 
-To start using Copier, install Go and run go get:
+Copier requires Go 1.26 or later. Install it with go get:
 
 ```bash
 go get -u github.com/jinzhu/copier
@@ -65,6 +67,27 @@ func main() {
 	copier.Copy(&employee, &user)
 	fmt.Printf("%#v\n", employee)
 	// Output: Employee{Name:"Jinzhu", Age:18, DoubleAge:36, SuperRole:"Super Admin"}
+}
+```
+
+### Copying into a new value
+
+`CopyTo` returns the copy instead of filling a destination you pass in. If `T` is a pointer type, the value it points to is allocated for you.
+
+```go
+employee, err := copier.CopyTo[Employee](&user)
+employees, err := copier.CopyToWithOption[[]*Employee](users, copier.Option{DeepCopy: true})
+```
+
+### Errors
+
+An error from inside a nested value is a `*copier.FieldError` whose `Path` says where the copy failed. `errors.Is` and `errors.As` see through it to the original error, such as one returned by your `TypeConverter`.
+
+```go
+err := copier.CopyWithOption(&dst, &src, opt)
+var fe *copier.FieldError
+if errors.As(err, &fe) {
+	fmt.Println(fe.Path) // Orders[3].Address.City
 }
 ```
 
@@ -320,9 +343,22 @@ func main() {
 | ------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `copier:"-"`        | Explicitly ignores the field during copying.                                                                      |
 | `copier:"must"`     | Forces the field to be copied; Copier will panic or return an error if the field is not copied.                   |
-| `copier:"nopanic"`  | Copier will return an error instead of panicking.                                                                 |
+| `copier:"nopanic"`  | Copier will return an error instead of panicking. `Option{NoPanic: true}` applies this to every field.            |
 | `copier:"override"` | Forces the field to be copied even if `IgnoreEmpty` is set. Useful for overriding existing values with empty ones |
 | `FieldName`         | Specifies a custom field name for copying when field names do not match between structs.                          |
+
+## Performance
+
+Compared with an `encoding/json` Marshal + Unmarshal round trip, measured with `make bench-report` (Go 1.26, Apple M1 Pro, `-count=10`, median time per copy):
+
+| Scenario                | json     | copier            | copier, `DeepCopy` |
+| ----------------------- | -------- | ----------------- | ------------------ |
+| flat struct, 7 fields   | 1.03 µs  | 0.49 µs (−52%)    | 0.58 µs (−44%)     |
+| nested struct           | 2.87 µs  | 0.56 µs (−80%)    | 2.07 µs (−28%)     |
+| slice of 1000 structs   | 2.87 ms  | 0.90 ms (−69%)    | 2.15 ms (−25%)     |
+| map of 100 structs      | 81.4 µs  | 18.0 µs (−78%)    | 50.0 µs (−39%)     |
+
+A JSON round trip always produces a deep copy, so `DeepCopy` is the like-for-like column; plain `Copy` shares slices, maps and pointers with the source. With `DeepCopy`, copier allocates more often than JSON for nested structs and slices (+15% to +36%), and both copier columns allocate 33% more often on the map, but copier allocates less memory in total. Run `make bench-report` to reproduce; the report is written to `.bench/report.txt`.
 
 ## Contributing
 

@@ -46,7 +46,7 @@ func TestCopyWithTypeConverters(t *testing.T) {
 			{
 				SrcType: time.Time{},
 				DstType: copier.String,
-				Fn: func(src interface{}) (interface{}, error) {
+				Fn: func(src any) (any, error) {
 					s, ok := src.(time.Time)
 
 					if !ok {
@@ -59,7 +59,7 @@ func TestCopyWithTypeConverters(t *testing.T) {
 			{
 				SrcType: copier.String,
 				DstType: copier.Int,
-				Fn: func(src interface{}) (interface{}, error) {
+				Fn: func(src any) (any, error) {
 					s, ok := src.(string)
 
 					if !ok {
@@ -91,7 +91,7 @@ func TestCopyWithTypeConverters(t *testing.T) {
 	}
 
 	if dst.Field4 != 9000 {
-		t.Fatalf("got %q, wanted %q", dst.Field4, 9000)
+		t.Fatalf("got %d, wanted %d", dst.Field4, 9000)
 	}
 }
 
@@ -118,7 +118,7 @@ func TestCopyWithConverterAndAnnotation(t *testing.T) {
 			{
 				SrcType: copier.String,
 				DstType: copier.String,
-				Fn: func(src interface{}) (interface{}, error) {
+				Fn: func(src any) (any, error) {
 					s, ok := src.(string)
 
 					if !ok {
@@ -164,7 +164,7 @@ func TestCopyWithConverterStrToStrPointer(t *testing.T) {
 			{
 				SrcType: copier.String,
 				DstType: &ptrStrType,
-				Fn: func(src interface{}) (interface{}, error) {
+				Fn: func(src any) (any, error) {
 					s, _ := src.(string)
 
 					// return nil on empty string
@@ -211,7 +211,7 @@ func TestCopyWithConverterRaisingError(t *testing.T) {
 			{
 				SrcType: copier.String,
 				DstType: &ptrStrType,
-				Fn: func(src interface{}) (interface{}, error) {
+				Fn: func(src any) (any, error) {
 					return nil, errors.New("src type not matching")
 				},
 			},
@@ -247,8 +247,8 @@ func TestValuerConv(t *testing.T) {
 	// when the field of struct implement driver.Valuer and cannot convert to dest type directly,
 	// copier.set() will return a unexpected (true, nil)
 
-	typ1 := reflect.TypeOf(IntArray{})
-	typ2 := reflect.TypeOf([]Int{})
+	typ1 := reflect.TypeFor[IntArray]()
+	typ2 := reflect.TypeFor[[]Int]()
 
 	if typ1 == typ2 || typ1.ConvertibleTo(typ2) || typ1.AssignableTo(typ2) {
 		// in 1.22 and older, u can not convert typ1 to typ2
